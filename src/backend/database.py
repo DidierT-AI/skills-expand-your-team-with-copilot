@@ -168,7 +168,7 @@ initial_activities = {
         "participants": ["william@mergington.edu", "jacob@mergington.edu"]
     },
     "Manga Maniacs": {
-        "description": "Explorez les histoires fantastiques des personnages les plus intéressants des mangas japonais (bandes dessinées).",
+        "description": "Plongez dans l’univers haut en couleur des mangas japonais : découvrez des héros inoubliables, débattez de leurs aventures pleines de rebondissements et partagez vos coups de cœur avec d’autres fans !",
         "schedule": "Tuesdays, 7:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
