@@ -5,7 +5,7 @@ A super simple website application that allows students to view and sign up for 
 ## Features
 
 - View all available extracurricular activities
-- Find Manga Maniacs on Tuesdays at 7:00 PM, with a capacity of 15 participants
+- Find Manga Maniacs on Tuesdays at 5:00 PM, with a capacity of 25 participants
 - Sign up for activities
 
 ## Development Guide
