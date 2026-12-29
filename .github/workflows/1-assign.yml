@@ -3,6 +3,7 @@ name: Step 1
 on:
   issues:
     types: [assigned]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -39,6 +40,15 @@ jobs:
             const path = require('path');
             const owner = context.repo.owner;
             const repo = context.repo.repo;
+            const existingIssues = await github.paginate(
+              github.rest.issues.listForRepo,
+              { owner, repo, state: 'all', per_page: 100 }
+            );
+            const existingTitles = new Set(
+              existingIssues
+                .filter(issue => !issue.pull_request)
+                .map(issue => issue.title)
+            );
 
             async function createIssuesFromMarkdownFiles(dir, label) {
               // Get list of markdown files
@@ -57,6 +67,11 @@ jobs:
                 const body = fileContent.split('\n').slice(1).join('\n').split('----- COMMENTS -----')[0].trim();
                 let comments = fileContent.split('----- COMMENTS -----').slice(1).join('\n').trim().split('\n')
                 comments = comments.filter(comment => comment.trim() !== '');
+
+                if (existingTitles.has(title)) {
+                  console.log(`Skipping existing issue: ${title}`);
+                  continue;
+                }
 
                 // Log the content
                 if (process.env.DEBUG) {
@@ -77,6 +92,7 @@ jobs:
                   body: body,
                   labels: [label],
                 });
+                existingTitles.add(title);
 
                 // Add comments
                 for (const comment of comments) {
@@ -140,7 +156,7 @@ jobs:
 
       - name: Disable current workflow and enable next one
         run: |
-          gh workflow disable "${{github.workflow}}"
-          gh workflow enable "Step 2"
+          gh workflow disable ".github/workflows/1-assign.yml"
+          gh workflow enable ".github/workflows/2-collaborate.yml"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
